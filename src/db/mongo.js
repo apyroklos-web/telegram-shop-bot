@@ -1,0 +1,20 @@
+const mongoose = require('mongoose');
+require('dotenv').config();
+
+const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/telegram_bot';
+
+mongoose.set('strictQuery', false);
+
+async function connect() {
+    try {
+        await mongoose.connect(uri, { autoIndex: true });
+        console.log('MongoDB connected');
+    } catch (err) {
+        console.error('MongoDB connection error:', err.message);
+        process.exit(1);
+    }
+}
+
+connect();
+
+module.exports = mongoose;
